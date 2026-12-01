@@ -27,10 +27,9 @@ public class MailJava {
         properties.put("mail.smtp.auth", "true");
         properties.put("mail.smtp.starttls.enable", "true");
 
-        String myEmail = "brief5mutuellecentralisee@gmail.com";
-        String mypassword = "hzebuugjolehzcoh";
-       /* String myEmail = "achrafharimza14@gmail.com";
-        String mypassword = "aiqtsohaltkyojdf";*/
+        // Credentials come from the environment (MAIL_USERNAME / MAIL_PASSWORD), never from the code.
+        String myEmail = System.getenv("MAIL_USERNAME");
+        String mypassword = System.getenv("MAIL_PASSWORD");
 
         //Get the Session object. and pass username and password
         Session session = Session.getInstance(properties,new Authenticator() {
